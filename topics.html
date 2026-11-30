@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tiny Tips — Topics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-cream: #fdf8f2;
+            --bg-card: #ffffff;
+            --teal: #0d9488;
+            --teal-dark: #0f766e;
+            --navy: #14163b;
+            --text-muted: #4b5563;
+            --yellow: #facc15;
+            --shadow-sm: 0 4px 14px rgba(20, 22, 59, 0.06);
+            --shadow-md: 0 10px 25px rgba(20, 22, 59, 0.09);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--navy);
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        /* ─── HEADER ─────────────────────────────────────────── */
+        .page-header {
+            padding: 14px 36px;
+            background-color: var(--bg-cream);
+        }
+
+        .nav-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo-link {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .logo-img {
+            width: clamp(96px, 14vw, 208px);
+            height: clamp(96px, 14vw, 208px);
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--navy);
+            font-weight: 700;
+            font-size: clamp(18px, 2vw, 30px);
+            padding: 10px 28px;
+            border-radius: 9999px;
+            white-space: nowrap;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .nav-links a:hover {
+            background-color: rgba(13, 148, 136, 0.1);
+            color: var(--teal-dark);
+        }
+
+        .nav-links a.active {
+            background-color: var(--teal);
+            color: #fff;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: #fff;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 9999px;
+            padding: 7px 16px;
+            gap: 8px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+        }
+
+        .search-box svg {
+            width: 15px;
+            height: 15px;
+            color: #6b7280;
+            flex-shrink: 0;
+        }
+
+        .search-box input {
+            border: none;
+            outline: none;
+            font-family: inherit;
+            font-size: 13.5px;
+            color: var(--navy);
+            width: 140px;
+            background: transparent;
+        }
+
+        .profile-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1.5px solid #d1d5db;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--navy);
+            cursor: pointer;
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .profile-btn:hover {
+            border-color: var(--teal);
+            color: var(--teal);
+        }
+
+        /* ─── MAIN CONTAINER ─────────────────────────────────── */
+        .main-content {
+            max-width: 1360px;
+            margin: 0 auto;
+            padding: 8px 36px 48px;
+        }
+
+        /* ─── SECTION HEADERS ────────────────────────────────── */
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .section-header h1,
+        .section-header h2 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--navy);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .sparks {
+            display: inline-flex;
+            flex-direction: column;
+            gap: 2px;
+            vertical-align: top;
+            margin-left: 4px;
+            transform: translateY(-6px);
+        }
+
+        .spark {
+            display: block;
+            height: 4px;
+            background: var(--yellow);
+            border-radius: 9999px;
+        }
+
+        .spark:nth-child(1) { width: 14px; transform: rotate(-28deg); }
+        .spark:nth-child(2) { width: 10px; }
+        .spark:nth-child(3) { width: 14px; transform: rotate(28deg); }
+
+        .section-divider {
+            width: 1px;
+            height: 18px;
+            background-color: #d1d5db;
+        }
+
+        .section-header p {
+            font-size: 14.5px;
+            color: var(--text-muted);
+        }
+
+        /* ─── EXPLORE TOPICS (6 CATEGORY CARDS) ──────────────── */
+        .categories-section {
+            margin-bottom: 34px;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 16px;
+        }
+
+        .category-card {
+            position: relative;
+            background: var(--bg-card);
+            border-radius: 22px;
+            padding: 16px 14px 16px;
+            text-decoration: none;
+            color: var(--navy);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: var(--shadow-sm);
+            border: 2.5px solid transparent;
+            cursor: pointer;
+            transition: transform 0.22s, box-shadow 0.22s, border-color 0.22s, background-color 0.22s;
+            min-height: 195px;
+        }
+
+        .category-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--teal);
+        }
+
+        .category-card.active {
+            border-color: var(--teal);
+            background: linear-gradient(145deg, #e6faf8 0%, #f0fdfb 100%);
+        }
+
+        .category-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 24px;
+            height: 24px;
+            background: var(--teal);
+            color: #fff;
+            border-radius: 50%;
+            font-size: 12px;
+            font-weight: 700;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .category-card.active .category-badge {
+            display: flex;
+        }
+
+        .category-icon {
+            width: auto;
+            max-width: 100%;
+            height: 110px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .category-footer {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 10px;
+            gap: 8px;
+        }
+
+        .category-title {
+            font-weight: 800;
+            font-size: 13.5px;
+            line-height: 1.25;
+            color: var(--navy);
+            text-align: left;
+        }
+
+        .category-arrow {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: var(--teal);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        /* ─── POPULAR TOPICS (8 CARDS, 4 PER ROW) ────────────── */
+        .popular-section {
+            margin-bottom: 32px;
+        }
+
+        .popular-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .popular-card {
+            background: #fff;
+            border-radius: 22px;
+            overflow: hidden;
+            text-decoration: none;
+            color: var(--navy);
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.22s, box-shadow 0.22s;
+        }
+
+        .popular-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .popular-media {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            overflow: hidden;
+            background: #f3f4f6;
+        }
+
+        .popular-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        .popular-body {
+            position: relative;
+            padding: 20px 18px 18px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        /* Pastel card tints */
+        .popular-card.tint-blue .popular-body { background: #eff8ff; }
+        .popular-card.tint-yellow .popular-body { background: #fef9ec; }
+        .popular-card.tint-purple .popular-body { background: #f5f3ff; }
+        .popular-card.tint-pink .popular-body { background: #fdf2f8; }
+        .popular-card.tint-mint .popular-body { background: #ecfdf5; }
+        .popular-card.tint-peach .popular-body { background: #fff4ed; }
+
+        .popular-badge {
+            position: absolute;
+            top: -18px;
+            left: 16px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #fff;
+            box-shadow: 0 4px 10px rgba(20, 22, 59, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .popular-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--navy);
+            line-height: 1.25;
+        }
+
+        .popular-bottom {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .popular-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+
+        .popular-go {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #fff;
+            color: var(--navy);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            font-weight: 700;
+            box-shadow: 0 2px 8px rgba(20, 22, 59, 0.08);
+            flex-shrink: 0;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .popular-card:hover .popular-go {
+            background: var(--teal);
+            color: #fff;
+        }
+
+        /* ─── BOTTOM CTA BANNER ──────────────────────────────── */
+        .cta-banner {
+            background: linear-gradient(90deg, #e6faf7 0%, #ddf6f2 100%);
+            border-radius: 26px;
+            padding: 20px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .cta-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .cta-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 16px;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            box-shadow: var(--shadow-sm);
+            flex-shrink: 0;
+        }
+
+        .cta-text h3 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 21px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 2px;
+        }
+
+        .cta-text p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--teal);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 15px;
+            padding: 13px 26px;
+            border-radius: 9999px;
+            box-shadow: 0 6px 18px rgba(13, 148, 136, 0.28);
+            transition: transform 0.2s, background-color 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--teal-dark);
+            transform: translateY(-2px);
+        }
+
+        /* ─── RESPONSIVE BREAKPOINTS ─────────────────────────── */
+        /* Tablet: 3 category icons & 2 topic cards per row */
+        @media (max-width: 1024px) {
+            .categories-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .popular-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Mobile: 2 category icons & 1 topic card per row */
+        @media (max-width: 640px) {
+            .page-header {
+                padding: 12px 18px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .search-box input {
+                width: 95px;
+            }
+
+            .main-content {
+                padding: 8px 18px 36px;
+            }
+
+            .section-divider {
+                display: none;
+            }
+
+            .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .category-icon {
+                height: 92px;
+            }
+
+            .popular-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-banner {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ═══ HEADER ═══════════════════════════════════════════════ -->
+    <header class="page-header">
+        <nav class="nav-bar">
+            <a href="index.html" class="logo-link">
+                <img src="assets/logo.jpg" alt="Tiny Tips Logo" class="logo-img">
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="topics.html" class="active">Topics</a></li>
+                <li><a href="bath-scene.html">3D Stories</a></li>
+                <li><a href="#">About</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <div class="search-box">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" id="searchInput" placeholder="Search tips…" autocomplete="off">
+                </div>
+                <button class="profile-btn" title="Profile" aria-label="Profile">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+
+        <!-- ═══ EXPLORE TOPICS ════════════════════════════════════ -->
+        <section class="categories-section">
+            <div class="section-header">
+                <h1>
+                    Explore Topics
+                    <span class="sparks" aria-hidden="true">
+                        <span class="spark"></span>
+                        <span class="spark"></span>
+                        <span class="spark"></span>
+                    </span>
+                </h1>
+                <span class="section-divider" aria-hidden="true"></span>
+                <p>Choose a topic to see 3D stories, tips, and step-by-step advice.</p>
+            </div>
+
+            <div class="categories-grid" id="categoriesGrid">
+                <button type="button" class="category-card" data-filter="feeding">
+                    <span class="category-badge">✓</span>
+                    <img src="assets/topic-feeding.png" alt="Feeding &amp; Nutrition" class="category-icon">
+                    <div class="category-footer">
+                        <span class="category-title">Feeding<br>&amp; Nutrition</span>
+                        <span class="category-arrow">›</span>
+                    </div>
+                </button>
+
+                <button type="button" class="category-card" data-filter="sleep">
+                    <span class="category-badge">✓</span>
+                    <img src="assets/topic-sleep.png" alt="Sleep Routines" class="category-icon">
+                    <div class="category-footer">
+                        <span class="category-title">Sleep<br>Routines</span>
+                        <span class="category-arrow">›</span>
+                    </div>
+                </button>
+
+                <button type="button" class="category-card active" data-filter="bath">
+                    <span class="category-badge">✓</span>
+                    <img src="assets/topic-bath.png" alt="Bath Time &amp; Hygiene" class="category-icon">
+                    <div class="category-footer">
+                        <span class="category-title">Bath Time<br>&amp; Hygiene</span>
+                        <span class="category-arrow">✓</span>
+                    </div>
+                </button>
+
+                <button type="button" class="category-card" data-filter="health">
+                    <span class="category-badge">✓</span>
+                    <img src="assets/topic-health.png" alt="Health &amp; Wellness" class="category-icon">
+                    <div class="category-footer">
+                        <span class="category-title">Health &amp;<br>Wellness</span>
+                        <span class="category-arrow">›</span>
+                    </div>
+                </button>
+
+                <button type="button" class="category-card" data-filter="play">
+                    <span class="category-badge">✓</span>
+                    <img src="assets/topic-play.png" alt="Play &amp; Development" class="category-icon">
+                    <div class="category-footer">
+                        <span class="category-title">Play &amp;<br>Development</span>
+                        <span class="category-arrow">›</span>
+                    </div>
+                </button>
+
+                <button type="button" class="category-card" data-filter="daily">
+                    <span class="category-badge">✓</span>
+                    <img src="assets/topic-daily.png" alt="Daily Routines" class="category-icon">
+                    <div class="category-footer">
+                        <span class="category-title">Daily<br>Routines</span>
+                        <span class="category-arrow">›</span>
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <!-- ═══ POPULAR TOPICS ════════════════════════════════════ -->
+        <section class="popular-section">
+            <div class="section-header">
+                <h2>
+                    Popular Topics
+                    <span class="sparks" aria-hidden="true">
+                        <span class="spark"></span>
+                        <span class="spark"></span>
+                        <span class="spark"></span>
+                    </span>
+                </h2>
+                <span class="section-divider" aria-hidden="true"></span>
+                <p>Explore helpful tips and practical guides for your child's everyday life.</p>
+            </div>
+
+            <div class="popular-grid" id="popularGrid">
+
+                <a href="bath-scene.html" class="popular-card tint-blue" data-category="bath" data-search="bath time hygiene water duck">
+                    <div class="popular-media">
+                        <img src="assets/bath.png" alt="Bath Time &amp; Hygiene">
+                    </div>
+                    <div class="popular-body">
+                        <span class="popular-badge" aria-hidden="true">🐥</span>
+                        <h3 class="popular-title">Bath Time &amp; Hygiene</h3>
+                        <div class="popular-bottom">
+                            <p class="popular-desc">Make bath time easy, fun, and keep your little one clean.</p>
+                            <span class="popular-go">→</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="bath-scene.html" class="popular-card tint-yellow" data-category="feeding" data-search="feeding nutrition meal food">
+                    <div class="popular-media">
+                        <img src="assets/feeding.png" alt="Feeding &amp; Nutrition">
+                    </div>
+                    <div class="popular-body">
+                        <span class="popular-badge" aria-hidden="true">🥣</span>
+                        <h3 class="popular-title">Feeding &amp; Nutrition</h3>
+                        <div class="popular-bottom">
+                            <p class="popular-desc">Healthy and simple meal ideas for your little one.</p>
+                            <span class="popular-go">→</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="bath-scene.html" class="popular-card tint-purple" data-category="sleep" data-search="sleep routines bedtime nap">
+                    <div class="popular-media">
+                        <img src="assets/sleep-routines.png" alt="Sleep Routines">
+                    </div>
+                    <div class="popular-body">
+                        <span class="popular-badge" aria-hidden="true">🌙</span>
+                        <h3 class="popular-title">Sleep Routines</h3>
+                        <div class="popular-bottom">
+                            <p class="popular-desc">Better sleep routines for baby and you.</p>
+                            <span class="popular-go">→</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="bath-scene.html" class="popular-card tint-pink" data-category="health" data-search="health wellness medicine doctor">
+                    <div class="popular-media">
+                        <img src="assets/medicin.png" alt="Health &amp; Wellness">
+                    </div>
+                    <div class="popular-body">
+                        <span class="popular-badge" aria-hidden="true">❤️</span>
+                        <h3 class="popular-title">Health &amp; Wellness</h3>
+                        <div class="popular-bottom">
+                            <p class="popular-desc">Common illnesses, home care, and when to see a doctor.</p>
+                            <span class="popular-go">→</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="bath-scene.html" class="popular-card tint-purple" data-category="play" data-search="play development toys curiosity">
+                    <div class="popular-media">
+                        <img src="assets/play-development.png" alt="Play &amp; Development">
+                    </div>
+                    <div class="popular-body">
+                        <span class="popular-badge" aria-hidden="true">🧸</span>
+                        <h3 class="popular-title">Play &amp; Development</h3>
+                        <div class="popular-bottom">
+                            <p class="popular-desc">Fun activities to build skills and curiosity.</p>
+                            <span class="popular-go">→</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="bath-scene.html" class="popular-card tint-mint" data-category="daily" data-search="daily routines schedule calmer day">
+                    <div class="popular-media">
+                        <img src="assets/daily-routines.png" alt="Daily Routines">
+                    </div>
+                    <div class="popular-body">
+                        <span class="popular-badge" aria-hidden="true">📅</span>
+                        <h3 class="popular-title">Daily Routines</h3>
+                        <div class="popular-bottom">
+                            <p class="popular-desc">Simple routines for a happier, calmer day.</p>
+                            <span class="popular-go">→</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="bath-scene.html" class="popular-card tint-peach" data-category="behavior" data-search="behavior emotions feelings respond">
+                    <div class="popular-media">
+                        <img src="assets/behaving.png" alt="Behavior &amp; Emotions">
+                    </div>
+                    <div class="popular-body">
+                        <span class="popular-badge" aria-hidden="true">😊</span>
+                        <h3 class="popular-title">Behavior &amp; Emotions</h3>
+                        <div class="popular-bottom">
+                            <p class="popular-desc">Understand big emotions and positive ways to respond.</p>
+                            <span class="popular-go">→</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="bath-scene.html" class="popular-card tint-yellow" data-category="growth" data-search="growth milestones skills">
+                    <div class="popular-media">
+                        <img src="assets/growth-milestones.png" alt="Growth &amp; Milestones">
+                    </div>
+                    <div class="popular-body">
+                        <span class="popular-badge" aria-hidden="true">🌱</span>
+                        <h3 class="popular-title">Growth &amp; Milestones</h3>
+                        <div class="popular-bottom">
+                            <p class="popular-desc">Milestones, skills, and what to expect next.</p>
+                            <span class="popular-go">→</span>
+                        </div>
+                    </div>
+                </a>
+
+            </div>
+        </section>
+
+        <!-- ═══ EXPLORE ALL TIPS BANNER ═══════════════════════════ -->
+        <section class="cta-banner">
+            <div class="cta-left">
+                <div class="cta-icon" aria-hidden="true">📖</div>
+                <div class="cta-text">
+                    <h3>Explore All Tips</h3>
+                    <p>Find simple, practical advice for every stage of your child's life.</p>
+                </div>
+            </div>
+            <a href="bath-scene.html" class="btn-primary">
+                Browse All Topics &nbsp;→
+            </a>
+        </section>
+
+    </main>
+
+    <script>
+        const categoryCards = document.querySelectorAll('.category-card');
+        const popularCards = document.querySelectorAll('.popular-card');
+        const searchInput = document.getElementById('searchInput');
+        let activeFilter = null;
+
+        categoryCards.forEach((card) => {
+            card.addEventListener('click', () => {
+                const filter = card.dataset.filter;
+                const isSame = activeFilter === filter;
+
+                categoryCards.forEach((c) => c.classList.remove('active'));
+
+                if (isSame) {
+                    activeFilter = null;
+                    popularCards.forEach((p) => { p.style.display = 'flex'; });
+                } else {
+                    activeFilter = filter;
+                    card.classList.add('active');
+                    popularCards.forEach((p) => {
+                        p.style.display = (p.dataset.category === filter) ? 'flex' : 'none';
+                    });
+                }
+            });
+        });
+
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.trim().toLowerCase();
+            if (query) {
+                activeFilter = null;
+                categoryCards.forEach((c) => c.classList.remove('active'));
+            }
+            popularCards.forEach((card) => {
+                const text = (card.textContent + ' ' + card.dataset.search).toLowerCase();
+                card.style.display = text.includes(query) ? 'flex' : 'none';
+            });
+        });
+    </script>
+</body>
+
+</html>

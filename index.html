@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tiny Tips — Everyday Tips for Happy Little Ones</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-cream: #fdf8f2;
+            --bg-card: #ffffff;
+            --teal: #0d9488;
+            --teal-dark: #0f766e;
+            --navy: #14163b;
+            --text-muted: #4b5563;
+            --yellow: #facc15;
+            --shadow-sm: 0 4px 14px rgba(20, 22, 59, 0.06);
+            --shadow-md: 0 10px 25px rgba(20, 22, 59, 0.09);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--navy);
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        /* ─── HEADER ─────────────────────────────────────────── */
+        .page-header {
+            padding: 14px 36px;
+            background-color: var(--bg-cream);
+        }
+
+        .nav-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo-link {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .logo-img {
+            width: clamp(96px, 14vw, 208px);
+            height: clamp(96px, 14vw, 208px);
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--navy);
+            font-weight: 700;
+            font-size: clamp(18px, 2vw, 30px);
+            padding: 10px 28px;
+            border-radius: 9999px;
+            white-space: nowrap;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .nav-links a:hover {
+            background-color: rgba(13, 148, 136, 0.1);
+            color: var(--teal-dark);
+        }
+
+        .nav-links a.active {
+            background-color: var(--teal);
+            color: #fff;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: #fff;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 9999px;
+            padding: 7px 16px;
+            gap: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+        }
+
+        .search-box svg {
+            width: 15px;
+            height: 15px;
+            color: #6b7280;
+            flex-shrink: 0;
+        }
+
+        .search-box input {
+            border: none;
+            outline: none;
+            font-family: inherit;
+            font-size: 13.5px;
+            color: var(--navy);
+            width: 130px;
+            background: transparent;
+        }
+
+        .profile-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1.5px solid #d1d5db;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--navy);
+            cursor: pointer;
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .profile-btn:hover {
+            border-color: var(--teal);
+            color: var(--teal);
+        }
+
+        /* ─── HERO ───────────────────────────────────────────── */
+        .hero-wrapper {
+            width: 100%;
+            display: flex;
+            align-items: flex-end;
+            padding-left: 36px;
+            padding-right: 0;
+            padding-top: 10px;
+            padding-bottom: 0;
+            overflow: hidden;
+            min-height: 360px;
+        }
+
+        .hero-text {
+            flex: 0 0 44%;
+            max-width: 620px;
+            padding-right: 24px;
+            padding-bottom: 40px;
+            align-self: center;
+        }
+
+        .hero-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: clamp(36px, 4.2vw, 64px);
+            font-weight: 700;
+            line-height: 1.08;
+            color: var(--navy);
+            margin-bottom: 16px;
+        }
+
+        .title-for-wrap {
+            position: relative;
+            display: inline-block;
+        }
+
+        /* Yellow spark decorations radiating toward upper-right of "for" */
+        .sparks {
+            position: absolute;
+            top: -0.15em;
+            left: calc(100% + 0.12em);
+            display: inline-flex;
+            flex-direction: column;
+            gap: 5px;
+            pointer-events: none;
+        }
+
+        .spark {
+            display: block;
+            height: 6px;
+            background: var(--yellow);
+            border-radius: 9999px;
+            transform-origin: left center;
+        }
+
+        .spark:nth-child(1) { width: 20px; transform: rotate(-45deg); }
+        .spark:nth-child(2) { width: 16px; transform: rotate(-18deg) translateX(3px); }
+        .spark:nth-child(3) { width: 20px; transform: rotate(10deg); }
+
+        .hero-subtitle {
+            font-size: 15.5px;
+            color: var(--text-muted);
+            max-width: 420px;
+            margin-bottom: 28px;
+            line-height: 1.6;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--teal);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 15.5px;
+            padding: 13px 28px;
+            border-radius: 9999px;
+            box-shadow: 0 6px 18px rgba(13, 148, 136, 0.3);
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--teal-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Right-side hero image — takes ~62% width, bleeds to viewport edge */
+        .hero-visual {
+            flex: 1 1 62%;
+            align-self: flex-end;
+            display: flex;
+            justify-content: flex-end;
+            align-items: flex-end;
+            overflow: hidden;
+        }
+
+        .hero-visual img {
+            width: 100%;
+            max-width: none;
+            height: auto;
+            display: block;
+            object-fit: contain;
+            object-position: right bottom;
+        }
+
+        /* ─── EXPLORE TOPICS ─────────────────────────────────── */
+        .topics-section {
+            padding: 4px 36px 60px;
+        }
+
+        .topics-header {
+            display: flex;
+            align-items: baseline;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
+        .topics-header h2 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 30px;
+            font-weight: 700;
+            color: var(--navy);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .topics-header p {
+            font-size: 14.5px;
+            color: var(--text-muted);
+        }
+
+        .topics-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 16px;
+        }
+
+        .topic-card {
+            position: relative;
+            background: var(--bg-card);
+            border-radius: 22px;
+            padding: 18px 12px 16px;
+            text-decoration: none;
+            color: var(--navy);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: var(--shadow-sm);
+            border: 2.5px solid transparent;
+            transition: transform 0.22s, box-shadow 0.22s, border-color 0.22s;
+            min-height: 180px;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--teal);
+        }
+
+        .topic-card.featured {
+            border-color: var(--teal);
+            background: linear-gradient(145deg, #e6faf8 0%, #f0fdfb 100%);
+        }
+
+        .topic-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 22px;
+            height: 22px;
+            background: var(--teal);
+            color: #fff;
+            border-radius: 50%;
+            font-size: 11px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .topic-icon-wrap {
+            width: 100%;
+            height: 175px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .topic-icon {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+            display: block;
+            transform: scale(var(--icon-scale, 1));
+            transform-origin: center center;
+        }
+
+        .topic-icon--feeding { --icon-scale: 1; }
+        .topic-icon--sleep   { --icon-scale: 1.06; }
+        .topic-icon--bath    { --icon-scale: 1.12; }
+        .topic-icon--health  { --icon-scale: 1.55; }
+        .topic-icon--play    { --icon-scale: 1.55; }
+        .topic-icon--daily   { --icon-scale: 1.06; }
+
+        .topic-footer {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+
+        .topic-title {
+            font-weight: 800;
+            font-size: 13px;
+            line-height: 1.3;
+            color: var(--navy);
+        }
+
+        .topic-arrow {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: var(--teal);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 900px) {
+            .nav-links { display: none; }
+            .topics-grid { grid-template-columns: repeat(3, 1fr); }
+            .topic-icon-wrap { height: 140px; }
+            .hero-wrapper { flex-direction: column; padding-left: 20px; min-height: unset; }
+            .hero-text { flex: unset; max-width: 100%; padding-right: 20px; padding-bottom: 20px; align-self: flex-start; }
+            .hero-visual { flex: unset; width: 100%; }
+            .hero-visual img { width: 100%; max-width: 100%; }
+        }
+
+        @media (max-width: 540px) {
+            .topics-grid { grid-template-columns: repeat(2, 1fr); }
+            .topic-icon-wrap { height: 122px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ═══ HEADER ═══════════════════════════════════════════════ -->
+    <header class="page-header">
+        <nav class="nav-bar">
+            <!-- Logo -->
+            <a href="index.html" class="logo-link">
+                <img src="assets/logo.jpg" alt="Tiny Tips Logo" class="logo-img">
+            </a>
+
+            <!-- Nav links -->
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="topics.html">Topics</a></li>
+                <li><a href="bath-scene.html">3D Stories</a></li>
+                <li><a href="#">About</a></li>
+            </ul>
+
+            <!-- Search + Profile -->
+            <div class="nav-actions">
+                <div class="search-box">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" id="searchInput" placeholder="Search tips…" autocomplete="off">
+                </div>
+                <button class="profile-btn" title="Profile" aria-label="Profile">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ═══ HERO ══════════════════════════════════════════════ -->
+    <section class="hero-wrapper">
+        <div class="hero-text">
+            <h1 class="hero-title">
+                Everyday Tips <span class="title-for-wrap">for<span class="sparks" aria-hidden="true">
+                    <span class="spark"></span>
+                    <span class="spark"></span>
+                    <span class="spark"></span>
+                </span></span><br>
+                Happy Little Ones
+            </h1>
+            <p class="hero-subtitle">
+                Simple, practical advice for babies and toddlers —<br>
+                from daily care and routines to fun, healthy habits.
+            </p>
+            <a href="topics.html" class="btn-primary">
+                Explore Topics &nbsp;→
+            </a>
+        </div>
+
+        <div class="hero-visual">
+            <img src="assets/hero-baby-bath.png"
+                 alt="Happy baby in a bubble bath holding a rubber duck">
+        </div>
+    </section>
+
+    <!-- ═══ EXPLORE TOPICS ════════════════════════════════════ -->
+    <section class="topics-section" id="topics">
+        <div class="topics-header">
+            <h2>Explore Topics</h2>
+            <p>Choose a topic to see 3D stories, tips, and step-by-step advice.</p>
+        </div>
+
+        <div class="topics-grid" id="topicsGrid">
+
+            <a href="bath-scene.html" class="topic-card" data-topic="feeding nutrition">
+                <div class="topic-icon-wrap">
+                    <img src="assets/topic-feeding.png" alt="Feeding &amp; Nutrition" class="topic-icon topic-icon--feeding">
+                </div>
+                <div class="topic-footer">
+                    <span class="topic-title">Feeding<br>&amp; Nutrition</span>
+                    <span class="topic-arrow">›</span>
+                </div>
+            </a>
+
+            <a href="bath-scene.html" class="topic-card" data-topic="sleep routines">
+                <div class="topic-icon-wrap">
+                    <img src="assets/topic-sleep.png" alt="Sleep Routines" class="topic-icon topic-icon--sleep">
+                </div>
+                <div class="topic-footer">
+                    <span class="topic-title">Sleep<br>Routines</span>
+                    <span class="topic-arrow">›</span>
+                </div>
+            </a>
+
+            <a href="bath-scene.html" class="topic-card featured" data-topic="bath time hygiene 3d">
+                <span class="topic-badge" title="3D Interactive">✓</span>
+                <div class="topic-icon-wrap">
+                    <img src="assets/topic-bath.png" alt="Bath Time &amp; Hygiene" class="topic-icon topic-icon--bath">
+                </div>
+                <div class="topic-footer">
+                    <span class="topic-title">Bath Time<br>&amp; Hygiene</span>
+                    <span class="topic-arrow">✓</span>
+                </div>
+            </a>
+
+            <a href="bath-scene.html" class="topic-card" data-topic="health wellness">
+                <div class="topic-icon-wrap">
+                    <img src="assets/topic-health.png" alt="Health &amp; Wellness" class="topic-icon topic-icon--health">
+                </div>
+                <div class="topic-footer">
+                    <span class="topic-title">Health<br>&amp; Wellness</span>
+                    <span class="topic-arrow">›</span>
+                </div>
+            </a>
+
+            <a href="bath-scene.html" class="topic-card" data-topic="play development">
+                <div class="topic-icon-wrap">
+                    <img src="assets/topic-play.png" alt="Play &amp; Development" class="topic-icon topic-icon--play">
+                </div>
+                <div class="topic-footer">
+                    <span class="topic-title">Play &amp;<br>Development</span>
+                    <span class="topic-arrow">›</span>
+                </div>
+            </a>
+
+            <a href="bath-scene.html" class="topic-card" data-topic="daily routines">
+                <div class="topic-icon-wrap">
+                    <img src="assets/topic-daily.png" alt="Daily Routines" class="topic-icon topic-icon--daily">
+                </div>
+                <div class="topic-footer">
+                    <span class="topic-title">Daily<br>Routines</span>
+                    <span class="topic-arrow">›</span>
+                </div>
+            </a>
+
+        </div>
+    </section>
+
+    <script>
+        const searchInput = document.getElementById('searchInput');
+        const cards = document.querySelectorAll('.topic-card');
+
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.trim().toLowerCase();
+            cards.forEach((card) => {
+                const text = (card.textContent + ' ' + card.dataset.topic).toLowerCase();
+                card.style.display = text.includes(query) ? 'flex' : 'none';
+            });
+        });
+    </script>
+</body>
+
+</html>

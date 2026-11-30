@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bath Scene 3D</title>
+
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.169.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.169.0/examples/jsm/"
+            }
+        }
+    </script>
+
+    <style>
+        html,
+        body {
+            height: 100%;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            font-family: sans-serif;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            background-color: #fdf8f2;
+        }
+
+        .scene-header {
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 24px;
+            background-color: #fdf8f2;
+            border-bottom: 1px solid rgba(20, 22, 59, 0.08);
+            z-index: 10;
+        }
+
+        #viewer-container {
+            flex: 1;
+            width: 100%;
+            height: 100%;
+            min-height: 0;
+            position: relative;
+            background-color: #f5f5f5;
+            overflow: hidden;
+        }
+
+        #viewer-container canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .Hotspot {
+            position: absolute;
+            top: 0;
+            left: 0;
+            transform: translate(-50%, -50%);
+            background: #fff;
+            border-radius: 50%;
+            border: 2px solid rgba(13, 148, 136, 0.85);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+            box-sizing: border-box;
+            cursor: pointer;
+            height: 14px;
+            width: 14px;
+            padding: 0;
+            z-index: 5;
+            transition: opacity 0.2s, transform 0.15s;
+        }
+
+        .Hotspot:focus {
+            border: 2px solid rgb(0, 128, 200);
+            outline: none;
+        }
+
+        .HotspotAnnotation {
+            background: #fff;
+            border-radius: 4px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+            color: rgba(0, 0, 0, 0.88);
+            display: block;
+            font-family: Futura, Helvetica Neue, sans-serif;
+            font-size: 13.2px;
+            font-weight: 500;
+            left: calc(100% + 7px);
+            white-space: nowrap;
+            padding: 4px 9px;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: max-content;
+            text-align: left;
+            line-height: 1.25;
+            pointer-events: auto;
+        }
+
+        .loading-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(253, 248, 242, 0.85);
+            color: #14163b;
+            font-weight: 600;
+            font-size: 15px;
+            z-index: 20;
+            transition: opacity 0.3s;
+        }
+
+        .loading-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="scene-header">
+        <h1 style="margin: 0; font-size: 22px; color: #14163b;">Bath Scene</h1>
+        <a href="index.html"
+            style="text-decoration: none; background: #0d9488; color: #fff; padding: 8px 16px; border-radius: 9999px; font-size: 14px; font-weight: 600;">←
+            Back to Home</a>
+    </header>
+
+    <div id="viewer-container">
+        <div id="loadingOverlay" class="loading-overlay">Loading 3D Bath Scene…</div>
+        <button id="waterHotspot" class="Hotspot" type="button" aria-label="Turn on the water">
+            <span id="hotspotLabel" class="HotspotAnnotation">Turn on the water</span>
+        </button>
+    </div>
+
+    <script type="module">
+        import * as THREE from 'three';
+        import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+        import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+        import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+        const container = document.getElementById('viewer-container');
+        const loadingOverlay = document.getElementById('loadingOverlay');
+        const hotspotEl = document.getElementById('waterHotspot');
+        const hotspotLabel = document.getElementById('hotspotLabel');
+
+        // ─── SCENE, RENDERER, LIGHTING ────────────────────────────────
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0xf5f5f5);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.setSize(container.clientWidth, container.clientHeight);
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 0.80;
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        container.appendChild(renderer.domElement);
+
+        const pmremGenerator = new THREE.PMREMGenerator(renderer);
+        scene.environment = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;
+        scene.environmentIntensity = 0.65;
+
+        const hemiLight = new THREE.HemisphereLight(0xffffff, 0xe8e0d5, 0.45);
+        scene.add(hemiLight);
+
+        const dirLight = new THREE.DirectionalLight(0xffffff, 0.65);
+        dirLight.position.set(2.5, 4.0, 3.0);
+        dirLight.castShadow = true;
+        scene.add(dirLight);
+
+        // ─── CAMERA & CONTROLS (MATCHING EXISTING FRAMING) ────────────
+        const camera = new THREE.PerspectiveCamera(
+            26,
+            container.clientWidth / container.clientHeight,
+            0.05,
+            100
+        );
+
+        const target = new THREE.Vector3(0.30, 0.40, -0.45);
+        const initialDist = window.innerWidth <= 640 ? 3.08 : (window.innerWidth <= 1024 ? 2.48 : 2.04);
+        const polarRad = THREE.MathUtils.degToRad(78);
+        camera.position.set(
+            target.x,
+            target.y + initialDist * Math.cos(polarRad),
+            target.z + initialDist * Math.sin(polarRad)
+        );
+
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.target.copy(target);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.06;
+        controls.minDistance = 0.9;
+        controls.maxDistance = 8.0;
+        controls.update();
+
+        // ─── STATE FOR WATER & PROCEDURAL ARM ANIMATION ───────────────
+        const hotspotWorldPos = new THREE.Vector3(0.389345, 0.477677, -0.819536);
+        let waterFlowObj = null;
+        let waterFlowMat = null;
+        let origWaterFlowOpacity = 1;
+
+        let bathWaterMat = null;
+        let origBathWaterOpacity = 0.5;
+
+        let isWaterRunning = false;
+
+        // Arm bones + rest & target quaternions (computed in character's frontal plane)
+        const armBones = {};
+        const restQuat = {};
+        const targetQuat = {};
+        const waveQuat = {};
+        let armAnimActive = false;
+        let armAnimElapsed = 0;
+
+        // Animation timings (seconds): raise -> hold 2.0s -> lower
+        const RAISE_DUR = 0.55;
+        const HOLD_DUR = 2.0;
+        const LOWER_DUR = 0.65;
+        const TOTAL_DUR = RAISE_DUR + HOLD_DUR + LOWER_DUR;
+
+        const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+        // Compute exact local target quaternion for a world-space rotation around `worldAxis`
+        function computeLocalTargetQuat(bone, worldAxis, angleRad) {
+            const parentWorldQ = new THREE.Quaternion();
+            if (bone.parent) {
+                bone.parent.getWorldQuaternion(parentWorldQ);
+            }
+            const qWorld = new THREE.Quaternion().setFromAxisAngle(worldAxis, angleRad);
+            const invParent = parentWorldQ.clone().invert();
+            // localTarget = invParent * qWorld * parentWorldQ * restLocal
+            return invParent.multiply(qWorld).multiply(parentWorldQ).multiply(bone.quaternion.clone());
+        }
+
+        function triggerArmRaise() {
+            if (!armBones.LeftArm && !armBones.RightArm) return;
+            armAnimActive = true;
+            armAnimElapsed = 0;
+        }
+
+        function resetArmsToRest() {
+            armAnimActive = false;
+            armAnimElapsed = 0;
+            for (const key of Object.keys(armBones)) {
+                if (armBones[key] && restQuat[key]) {
+                    armBones[key].quaternion.copy(restQuat[key]);
+                }
+            }
+        }
+
+        const tempQ = new THREE.Quaternion();
+        function updateArmAnimation(dt) {
+            if (!armAnimActive) return;
+            armAnimElapsed += dt;
+
+            let factor = 0;
+            let waveFactor = 0;
+
+            if (armAnimElapsed < RAISE_DUR) {
+                factor = easeInOutCubic(armAnimElapsed / RAISE_DUR);
+            } else if (armAnimElapsed < RAISE_DUR + HOLD_DUR) {
+                factor = 1;
+                const holdT = armAnimElapsed - RAISE_DUR;
+                waveFactor = 0.5 + 0.5 * Math.sin(holdT * 7.0); // gentle celebratory wave
+            } else if (armAnimElapsed < TOTAL_DUR) {
+                const lowerT = (armAnimElapsed - RAISE_DUR - HOLD_DUR) / LOWER_DUR;
+                factor = 1 - easeInOutCubic(lowerT);
+            } else {
+                resetArmsToRest();
+                return;
+            }
+
+            for (const key of Object.keys(armBones)) {
+                const bone = armBones[key];
+                if (!bone || !restQuat[key] || !targetQuat[key]) continue;
+                if (factor === 1 && waveQuat[key]) {
+                    tempQ.slerpQuaternions(targetQuat[key], waveQuat[key], waveFactor * 0.35);
+                    bone.quaternion.copy(tempQ);
+                } else {
+                    bone.quaternion.slerpQuaternions(restQuat[key], targetQuat[key], factor);
+                }
+            }
+        }
+
+        function setWaterRunning(running) {
+            isWaterRunning = running;
+            hotspotLabel.textContent = running ? 'Turn off the water' : 'Turn on the water';
+
+            if (waterFlowObj) {
+                waterFlowObj.visible = running;
+            }
+            if (!running && bathWaterMat) {
+                bathWaterMat.opacity = origBathWaterOpacity;
+            }
+
+            if (running) {
+                triggerArmRaise();
+            } else {
+                resetArmsToRest();
+            }
+        }
+
+        hotspotEl.addEventListener('click', () => {
+            setWaterRunning(!isWaterRunning);
+        });
+
+        // ─── LOAD BATHSCENE.GLB & RYAN-RIGGED.GLB ─────────────────────
+        const loader = new GLTFLoader();
+
+        Promise.all([
+            loader.loadAsync('assets/Bathscene.glb?v=3'),
+            loader.loadAsync('assets/Ryan-rigged.glb?v=1')
+        ]).then(([bathGltf, ryanGltf]) => {
+            const bathRoot = bathGltf.scene;
+            scene.add(bathRoot);
+            bathRoot.updateMatrixWorld(true);
+
+            // 1. Identify faucet water stream, bathtub water surface, and static child
+            let staticChildNode = null;
+
+            bathRoot.traverse((obj) => {
+                if (obj.name === 'Water_Flow' || (obj.isMesh && obj.material && obj.material.name === 'material2')) {
+                    waterFlowObj = obj;
+                    if (obj.isMesh && obj.material) {
+                        waterFlowMat = obj.material;
+                        waterFlowMat.transparent = true;
+                        origWaterFlowOpacity = waterFlowMat.opacity ?? 1;
+                    }
+                    obj.visible = false;
+                }
+                if (obj.name === 'Water' || (obj.isMesh && obj.material && obj.material.name === 'default_material_material')) {
+                    if (obj.isMesh && obj.material) {
+                        bathWaterMat = obj.material;
+                        origBathWaterOpacity = bathWaterMat.opacity ?? 0.5;
+                    }
+                    obj.visible = true;
+                }
+                if (
+                    !staticChildNode &&
+                    (obj.name === 'all_n3d' || obj.name === 'BODY_n3d' || obj.name === 'Ryan_n3d')
+                ) {
+                    staticChildNode = obj;
+                }
+            });
+
+            // Fallback: find child mesh if named Mesh_n3d
+            if (!staticChildNode) {
+                bathRoot.traverse((obj) => {
+                    if (!staticChildNode && obj.isMesh && obj.name === 'Mesh_n3d') {
+                        staticChildNode = obj;
+                    }
+                });
+            }
+
+            // 2. Measure original static child bounds, then hide it
+            const origBox = new THREE.Box3();
+            if (staticChildNode) {
+                origBox.setFromObject(staticChildNode);
+                staticChildNode.visible = false;
+            } else {
+                // Fallback bounds matching Ryan's bathtub position
+                origBox.min.set(-0.15, 0.10, -0.64);
+                origBox.max.set(0.29, 0.76, -0.38);
+            }
+
+            const origSize = new THREE.Vector3();
+            const origCenter = new THREE.Vector3();
+            origBox.getSize(origSize);
+            origBox.getCenter(origCenter);
+
+            // 3. Place Ryan-rigged.glb in the exact same location, size, and orientation
+            const ryanRoot = ryanGltf.scene;
+            scene.add(ryanRoot);
+            ryanRoot.updateMatrixWorld(true);
+
+            const rigBox = new THREE.Box3().setFromObject(ryanRoot);
+            const rigSize = new THREE.Vector3();
+            rigBox.getSize(rigSize);
+
+            if (rigSize.y > 0 && origSize.y > 0) {
+                const scaleFactor = origSize.y / rigSize.y;
+                ryanRoot.scale.multiplyScalar(scaleFactor);
+                ryanRoot.updateMatrixWorld(true);
+            }
+
+            const scaledBox = new THREE.Box3().setFromObject(ryanRoot);
+            const scaledCenter = new THREE.Vector3();
+            scaledBox.getCenter(scaledCenter);
+
+            // Align bottom-center of rigged character to bottom-center of original static child
+            ryanRoot.position.x += origCenter.x - scaledCenter.x;
+            ryanRoot.position.y += origBox.min.y - scaledBox.min.y;
+            ryanRoot.position.z += origCenter.z - scaledCenter.z;
+            ryanRoot.updateMatrixWorld(true);
+
+            // 4. Collect skeleton arm bones and compute exact frontal-plane target quaternions
+            const targetBoneNames = [
+                'LeftShoulder', 'LeftArm', 'LeftForeArm',
+                'RightShoulder', 'RightArm', 'RightForeArm'
+            ];
+            ryanRoot.traverse((obj) => {
+                if (obj.isBone && targetBoneNames.includes(obj.name)) {
+                    armBones[obj.name] = obj;
+                    restQuat[obj.name] = obj.quaternion.clone();
+                }
+            });
+
+            // World forward axis (+Z) defines pure frontal-plane (XY) abduction/elevation:
+            // +angle raises Left (+X) arm directly upward; -angle raises Right (-X) arm directly upward.
+            const frontalAxis = new THREE.Vector3(0, 0, 1);
+
+            if (armBones.LeftShoulder) {
+                targetQuat.LeftShoulder = computeLocalTargetQuat(armBones.LeftShoulder, frontalAxis, THREE.MathUtils.degToRad(8));
+            }
+            if (armBones.RightShoulder) {
+                targetQuat.RightShoulder = computeLocalTargetQuat(armBones.RightShoulder, frontalAxis, THREE.MathUtils.degToRad(-8));
+            }
+            if (armBones.LeftArm) {
+                targetQuat.LeftArm = computeLocalTargetQuat(armBones.LeftArm, frontalAxis, THREE.MathUtils.degToRad(52));
+                waveQuat.LeftArm = computeLocalTargetQuat(armBones.LeftArm, frontalAxis, THREE.MathUtils.degToRad(58));
+            }
+            if (armBones.RightArm) {
+                targetQuat.RightArm = computeLocalTargetQuat(armBones.RightArm, frontalAxis, THREE.MathUtils.degToRad(-52));
+                waveQuat.RightArm = computeLocalTargetQuat(armBones.RightArm, frontalAxis, THREE.MathUtils.degToRad(-58));
+            }
+            if (armBones.LeftForeArm) {
+                targetQuat.LeftForeArm = computeLocalTargetQuat(armBones.LeftForeArm, frontalAxis, THREE.MathUtils.degToRad(12));
+            }
+            if (armBones.RightForeArm) {
+                targetQuat.RightForeArm = computeLocalTargetQuat(armBones.RightForeArm, frontalAxis, THREE.MathUtils.degToRad(-12));
+            }
+
+            console.log('[Ryan-rigged.glb] Bound arm bones (frontal-plane quaternion targets):', Object.keys(armBones));
+            loadingOverlay.classList.add('hidden');
+        }).catch((err) => {
+            console.error('Failed to load 3D scenes:', err);
+            loadingOverlay.textContent = 'Error loading 3D scene. Check console.';
+        });
+
+        // ─── PROJECT 3D HOTSPOT TO 2D SCREEN ──────────────────────────
+        const projected = new THREE.Vector3();
+        function updateHotspotPosition() {
+            projected.copy(hotspotWorldPos).project(camera);
+            if (projected.z > 1) {
+                hotspotEl.style.opacity = '0';
+                hotspotEl.style.pointerEvents = 'none';
+                return;
+            }
+            const x = (projected.x * 0.5 + 0.5) * container.clientWidth;
+            const y = (-projected.y * 0.5 + 0.5) * container.clientHeight;
+            hotspotEl.style.left = `${x}px`;
+            hotspotEl.style.top = `${y}px`;
+            hotspotEl.style.opacity = '1';
+            hotspotEl.style.pointerEvents = 'auto';
+        }
+
+        // ─── ANIMATION LOOP ───────────────────────────────────────────
+        const clock = new THREE.Clock();
+        function animate() {
+            requestAnimationFrame(animate);
+            const dt = Math.min(clock.getDelta(), 0.05);
+            const elapsed = clock.elapsedTime;
+
+            controls.update();
+            updateArmAnimation(dt);
+
+            if (isWaterRunning) {
+                if (waterFlowMat) {
+                    waterFlowMat.opacity = origWaterFlowOpacity * (0.86 + 0.14 * Math.sin(elapsed * 9));
+                    if (waterFlowMat.map) {
+                        waterFlowMat.map.offset.y = (elapsed * 0.6) % 1;
+                    }
+                }
+                if (bathWaterMat) {
+                    bathWaterMat.opacity = origBathWaterOpacity * (0.92 + 0.08 * Math.sin(elapsed * 4.5));
+                }
+            }
+
+            updateHotspotPosition();
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        // ─── RESPONSIVE RESIZE ────────────────────────────────────────
+        window.addEventListener('resize', () => {
+            const w = container.clientWidth;
+            const h = container.clientHeight;
+            camera.aspect = w / h;
+            camera.updateProjectionMatrix();
+            renderer.setSize(w, h);
+        });
+    </script>
+</body>
+
+</html>
