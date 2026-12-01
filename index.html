@@ -145,6 +145,20 @@
             color: var(--teal);
         }
 
+        .menu-toggle {
+            display: none;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1.5px solid #d1d5db;
+            background: #fff;
+            align-items: center;
+            justify-content: center;
+            color: var(--navy);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
         /* ─── HERO ───────────────────────────────────────────── */
         .hero-wrapper {
             width: 100%;
@@ -385,7 +399,26 @@
         }
 
         @media (max-width: 900px) {
-            .nav-links { display: none; }
+            .page-header { position: relative; padding: 12px 18px; }
+            .menu-toggle { display: flex; }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 18px;
+                right: 18px;
+                flex-direction: column;
+                background: #fff;
+                border-radius: 20px;
+                padding: 14px;
+                gap: 6px;
+                box-shadow: var(--shadow-md);
+                z-index: 100;
+            }
+            .nav-links.open { display: flex; }
+            .nav-links li { width: 100%; text-align: center; }
+            .nav-links a { display: block; width: 100%; font-size: 18px; padding: 10px 18px; }
+            .search-box input { width: 90px; }
             .topics-grid { grid-template-columns: repeat(3, 1fr); }
             .topic-icon-wrap { height: 140px; }
             .hero-wrapper { flex-direction: column; padding-left: 20px; min-height: unset; }
@@ -412,14 +445,14 @@
             </a>
 
             <!-- Nav links -->
-            <ul class="nav-links">
+            <ul class="nav-links" id="navLinks">
                 <li><a href="index.html" class="active">Home</a></li>
                 <li><a href="topics.html">Topics</a></li>
                 <li><a href="bath-scene.html">3D Stories</a></li>
                 <li><a href="#">About</a></li>
             </ul>
 
-            <!-- Search + Profile -->
+            <!-- Search + Profile + Mobile Menu -->
             <div class="nav-actions">
                 <div class="search-box">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
@@ -435,6 +468,15 @@
                         stroke-linejoin="round">
                         <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                         <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </button>
+                <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
                     </svg>
                 </button>
             </div>
@@ -543,6 +585,15 @@
     <div id="comingSoonToast" style="position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(16px);background:#14163b;color:#fff;padding:12px 24px;border-radius:9999px;font-weight:700;font-size:14.5px;box-shadow:0 8px 24px rgba(20,22,59,0.22);opacity:0;pointer-events:none;transition:opacity 0.25s,transform 0.25s;z-index:999;">Coming Soon!</div>
 
     <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        if (menuToggle && navLinks) {
+            menuToggle.addEventListener('click', () => {
+                const isOpen = navLinks.classList.toggle('open');
+                menuToggle.setAttribute('aria-expanded', String(isOpen));
+            });
+        }
+
         const searchInput = document.getElementById('searchInput');
         const cards = document.querySelectorAll('.topic-card');
         const toast = document.getElementById('comingSoonToast');

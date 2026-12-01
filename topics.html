@@ -145,6 +145,20 @@
             color: var(--teal);
         }
 
+        .menu-toggle {
+            display: none;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1.5px solid #d1d5db;
+            background: #fff;
+            align-items: center;
+            justify-content: center;
+            color: var(--navy);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
         /* ─── MAIN CONTAINER ─────────────────────────────────── */
         .main-content {
             max-width: 1360px;
@@ -305,7 +319,7 @@
 
         /* ─── POPULAR TOPICS (8 CARDS, 4 PER ROW) ────────────── */
         .popular-section {
-            margin-bottom: 32px;
+            margin-bottom: 0;
         }
 
         .popular-grid {
@@ -422,71 +436,6 @@
             color: #fff;
         }
 
-        /* ─── BOTTOM CTA BANNER ──────────────────────────────── */
-        .cta-banner {
-            background: linear-gradient(90deg, #e6faf7 0%, #ddf6f2 100%);
-            border-radius: 26px;
-            padding: 20px 28px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .cta-left {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-        }
-
-        .cta-icon {
-            width: 52px;
-            height: 52px;
-            border-radius: 16px;
-            background: #fff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 26px;
-            box-shadow: var(--shadow-sm);
-            flex-shrink: 0;
-        }
-
-        .cta-text h3 {
-            font-family: 'Fredoka', sans-serif;
-            font-size: 21px;
-            font-weight: 700;
-            color: var(--navy);
-            margin-bottom: 2px;
-        }
-
-        .cta-text p {
-            font-size: 14px;
-            color: var(--text-muted);
-        }
-
-        .btn-primary {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            background-color: var(--teal);
-            color: #fff;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 15px;
-            padding: 13px 26px;
-            border-radius: 9999px;
-            box-shadow: 0 6px 18px rgba(13, 148, 136, 0.28);
-            transition: transform 0.2s, background-color 0.2s;
-            white-space: nowrap;
-        }
-
-        .btn-primary:hover {
-            background-color: var(--teal-dark);
-            transform: translateY(-2px);
-        }
-
         /* ─── RESPONSIVE BREAKPOINTS ─────────────────────────── */
         /* Tablet: 3 category icons & 2 topic cards per row */
         @media (max-width: 1024px) {
@@ -499,18 +448,52 @@
             }
         }
 
-        /* Mobile: 2 category icons & 1 topic card per row */
-        @media (max-width: 640px) {
+        @media (max-width: 900px) {
             .page-header {
+                position: relative;
                 padding: 12px 18px;
+            }
+
+            .menu-toggle {
+                display: flex;
             }
 
             .nav-links {
                 display: none;
+                position: absolute;
+                top: 100%;
+                left: 18px;
+                right: 18px;
+                flex-direction: column;
+                background: #fff;
+                border-radius: 20px;
+                padding: 14px;
+                gap: 6px;
+                box-shadow: var(--shadow-md);
+                z-index: 100;
             }
 
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-links li {
+                width: 100%;
+                text-align: center;
+            }
+
+            .nav-links a {
+                display: block;
+                width: 100%;
+                font-size: 18px;
+                padding: 10px 18px;
+            }
+        }
+
+        /* Mobile: 2 category icons & 1 topic card per row */
+        @media (max-width: 640px) {
             .search-box input {
-                width: 95px;
+                width: 90px;
             }
 
             .main-content {
@@ -533,12 +516,6 @@
             .popular-grid {
                 grid-template-columns: 1fr;
             }
-
-            .cta-banner {
-                flex-direction: column;
-                align-items: flex-start;
-                padding: 20px;
-            }
         }
     </style>
 </head>
@@ -552,7 +529,7 @@
                 <img src="assets/logo.jpg" alt="Tiny Tips Logo" class="logo-img">
             </a>
 
-            <ul class="nav-links">
+            <ul class="nav-links" id="navLinks">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="topics.html" class="active">Topics</a></li>
                 <li><a href="bath-scene.html">3D Stories</a></li>
@@ -574,6 +551,15 @@
                         stroke-linejoin="round">
                         <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                         <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </button>
+                <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
                     </svg>
                 </button>
             </div>
@@ -786,25 +772,20 @@
             </div>
         </section>
 
-        <!-- ═══ EXPLORE ALL TIPS BANNER ═══════════════════════════ -->
-        <section class="cta-banner">
-            <div class="cta-left">
-                <div class="cta-icon" aria-hidden="true">📖</div>
-                <div class="cta-text">
-                    <h3>Explore All Tips</h3>
-                    <p>Find simple, practical advice for every stage of your child's life.</p>
-                </div>
-            </div>
-            <a href="#popularGrid" class="btn-primary">
-                Browse All Topics &nbsp;→
-            </a>
-        </section>
-
     </main>
 
     <div id="comingSoonToast" style="position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(16px);background:#14163b;color:#fff;padding:12px 24px;border-radius:9999px;font-weight:700;font-size:14.5px;box-shadow:0 8px 24px rgba(20,22,59,0.22);opacity:0;pointer-events:none;transition:opacity 0.25s,transform 0.25s;z-index:999;">Coming Soon!</div>
 
     <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        if (menuToggle && navLinks) {
+            menuToggle.addEventListener('click', () => {
+                const isOpen = navLinks.classList.toggle('open');
+                menuToggle.setAttribute('aria-expanded', String(isOpen));
+            });
+        }
+
         const categoryCards = document.querySelectorAll('.category-card');
         const popularCards = document.querySelectorAll('.popular-card');
         const searchInput = document.getElementById('searchInput');
