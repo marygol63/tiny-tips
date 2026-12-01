@@ -476,7 +476,7 @@
 
         <div class="topics-grid" id="topicsGrid">
 
-            <a href="bath-scene.html" class="topic-card" data-topic="feeding nutrition">
+            <a href="#" class="topic-card" data-topic="feeding nutrition" data-coming-soon="true">
                 <div class="topic-icon-wrap">
                     <img src="assets/topic-feeding.png" alt="Feeding &amp; Nutrition" class="topic-icon topic-icon--feeding">
                 </div>
@@ -486,7 +486,7 @@
                 </div>
             </a>
 
-            <a href="bath-scene.html" class="topic-card" data-topic="sleep routines">
+            <a href="#" class="topic-card" data-topic="sleep routines" data-coming-soon="true">
                 <div class="topic-icon-wrap">
                     <img src="assets/topic-sleep.png" alt="Sleep Routines" class="topic-icon topic-icon--sleep">
                 </div>
@@ -507,7 +507,7 @@
                 </div>
             </a>
 
-            <a href="bath-scene.html" class="topic-card" data-topic="health wellness">
+            <a href="#" class="topic-card" data-topic="health wellness" data-coming-soon="true">
                 <div class="topic-icon-wrap">
                     <img src="assets/topic-health.png" alt="Health &amp; Wellness" class="topic-icon topic-icon--health">
                 </div>
@@ -517,7 +517,7 @@
                 </div>
             </a>
 
-            <a href="bath-scene.html" class="topic-card" data-topic="play development">
+            <a href="#" class="topic-card" data-topic="play development" data-coming-soon="true">
                 <div class="topic-icon-wrap">
                     <img src="assets/topic-play.png" alt="Play &amp; Development" class="topic-icon topic-icon--play">
                 </div>
@@ -527,7 +527,7 @@
                 </div>
             </a>
 
-            <a href="bath-scene.html" class="topic-card" data-topic="daily routines">
+            <a href="#" class="topic-card" data-topic="daily routines" data-coming-soon="true">
                 <div class="topic-icon-wrap">
                     <img src="assets/topic-daily.png" alt="Daily Routines" class="topic-icon topic-icon--daily">
                 </div>
@@ -540,9 +540,32 @@
         </div>
     </section>
 
+    <div id="comingSoonToast" style="position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(16px);background:#14163b;color:#fff;padding:12px 24px;border-radius:9999px;font-weight:700;font-size:14.5px;box-shadow:0 8px 24px rgba(20,22,59,0.22);opacity:0;pointer-events:none;transition:opacity 0.25s,transform 0.25s;z-index:999;">Coming Soon!</div>
+
     <script>
         const searchInput = document.getElementById('searchInput');
         const cards = document.querySelectorAll('.topic-card');
+        const toast = document.getElementById('comingSoonToast');
+        let toastTimer = null;
+
+        const showComingSoon = (title) => {
+            toast.textContent = `${title} — Coming Soon!`;
+            toast.style.opacity = '1';
+            toast.style.transform = 'translateX(-50%) translateY(0)';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(-50%) translateY(16px)';
+            }, 2400);
+        };
+
+        document.querySelectorAll('[data-coming-soon="true"]').forEach((el) => {
+            el.addEventListener('click', (e) => {
+                e.preventDefault();
+                const label = el.querySelector('.topic-title')?.innerText.replace(/\s+/g, ' ').trim() || 'This topic';
+                showComingSoon(label);
+            });
+        });
 
         searchInput.addEventListener('input', (e) => {
             const query = e.target.value.trim().toLowerCase();

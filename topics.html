@@ -685,7 +685,7 @@
                     </div>
                 </a>
 
-                <a href="bath-scene.html" class="popular-card tint-yellow" data-category="feeding" data-search="feeding nutrition meal food">
+                <a href="#" class="popular-card tint-yellow" data-category="feeding" data-search="feeding nutrition meal food" data-coming-soon="true">
                     <div class="popular-media">
                         <img src="assets/feeding.png" alt="Feeding &amp; Nutrition">
                     </div>
@@ -699,7 +699,7 @@
                     </div>
                 </a>
 
-                <a href="bath-scene.html" class="popular-card tint-purple" data-category="sleep" data-search="sleep routines bedtime nap">
+                <a href="#" class="popular-card tint-purple" data-category="sleep" data-search="sleep routines bedtime nap" data-coming-soon="true">
                     <div class="popular-media">
                         <img src="assets/sleep-routines.png" alt="Sleep Routines">
                     </div>
@@ -713,7 +713,7 @@
                     </div>
                 </a>
 
-                <a href="bath-scene.html" class="popular-card tint-pink" data-category="health" data-search="health wellness medicine doctor">
+                <a href="#" class="popular-card tint-pink" data-category="health" data-search="health wellness medicine doctor" data-coming-soon="true">
                     <div class="popular-media">
                         <img src="assets/medicin.png" alt="Health &amp; Wellness">
                     </div>
@@ -727,7 +727,7 @@
                     </div>
                 </a>
 
-                <a href="bath-scene.html" class="popular-card tint-purple" data-category="play" data-search="play development toys curiosity">
+                <a href="#" class="popular-card tint-purple" data-category="play" data-search="play development toys curiosity" data-coming-soon="true">
                     <div class="popular-media">
                         <img src="assets/play-development.png" alt="Play &amp; Development">
                     </div>
@@ -741,7 +741,7 @@
                     </div>
                 </a>
 
-                <a href="bath-scene.html" class="popular-card tint-mint" data-category="daily" data-search="daily routines schedule calmer day">
+                <a href="#" class="popular-card tint-mint" data-category="daily" data-search="daily routines schedule calmer day" data-coming-soon="true">
                     <div class="popular-media">
                         <img src="assets/daily-routines.png" alt="Daily Routines">
                     </div>
@@ -755,7 +755,7 @@
                     </div>
                 </a>
 
-                <a href="bath-scene.html" class="popular-card tint-peach" data-category="behavior" data-search="behavior emotions feelings respond">
+                <a href="#" class="popular-card tint-peach" data-category="behavior" data-search="behavior emotions feelings respond" data-coming-soon="true">
                     <div class="popular-media">
                         <img src="assets/behaving.png" alt="Behavior &amp; Emotions">
                     </div>
@@ -769,7 +769,7 @@
                     </div>
                 </a>
 
-                <a href="bath-scene.html" class="popular-card tint-yellow" data-category="growth" data-search="growth milestones skills">
+                <a href="#" class="popular-card tint-yellow" data-category="growth" data-search="growth milestones skills" data-coming-soon="true">
                     <div class="popular-media">
                         <img src="assets/growth-milestones.png" alt="Growth &amp; Milestones">
                     </div>
@@ -795,22 +795,49 @@
                     <p>Find simple, practical advice for every stage of your child's life.</p>
                 </div>
             </div>
-            <a href="bath-scene.html" class="btn-primary">
+            <a href="#popularGrid" class="btn-primary">
                 Browse All Topics &nbsp;→
             </a>
         </section>
 
     </main>
 
+    <div id="comingSoonToast" style="position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(16px);background:#14163b;color:#fff;padding:12px 24px;border-radius:9999px;font-weight:700;font-size:14.5px;box-shadow:0 8px 24px rgba(20,22,59,0.22);opacity:0;pointer-events:none;transition:opacity 0.25s,transform 0.25s;z-index:999;">Coming Soon!</div>
+
     <script>
         const categoryCards = document.querySelectorAll('.category-card');
         const popularCards = document.querySelectorAll('.popular-card');
         const searchInput = document.getElementById('searchInput');
+        const toast = document.getElementById('comingSoonToast');
+        let toastTimer = null;
         let activeFilter = null;
+
+        const showComingSoon = (title) => {
+            toast.textContent = `${title} — Coming Soon!`;
+            toast.style.opacity = '1';
+            toast.style.transform = 'translateX(-50%) translateY(0)';
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(-50%) translateY(16px)';
+            }, 2400);
+        };
+
+        document.querySelectorAll('[data-coming-soon="true"]').forEach((el) => {
+            el.addEventListener('click', (e) => {
+                e.preventDefault();
+                const label = el.querySelector('.popular-title')?.innerText.trim() || 'This topic';
+                showComingSoon(label);
+            });
+        });
 
         categoryCards.forEach((card) => {
             card.addEventListener('click', () => {
                 const filter = card.dataset.filter;
+                if (filter !== 'bath') {
+                    const label = card.querySelector('.category-title')?.innerText.replace(/\s+/g, ' ').trim() || 'This topic';
+                    showComingSoon(label);
+                }
                 const isSame = activeFilter === filter;
 
                 categoryCards.forEach((c) => c.classList.remove('active'));
