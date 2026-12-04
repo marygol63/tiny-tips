@@ -1,0 +1,199 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Feeding &amp; Nutrition | Tiny Tips</title><link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-cream: #fdf8f2;
+            --bg-card: #ffffff;
+            --teal: #0d9488;
+            --teal-dark: #0f766e;
+            --navy: #14163b;
+            --text-muted: #4b5563;
+            --yellow: #facc15;
+            --shadow-sm: 0 4px 14px rgba(20, 22, 59, 0.06);
+            --shadow-md: 0 10px 25px rgba(20, 22, 59, 0.09);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--navy);
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        /* ─── HEADER ─────────────────────────────────────────── */
+        .page-header {
+            padding: 14px 36px;
+            background-color: var(--bg-cream);
+        }
+
+        .nav-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo-link {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .logo-img {
+            width: clamp(96px, 14vw, 208px);
+            height: clamp(96px, 14vw, 208px);
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--navy);
+            font-weight: 700;
+            font-size: clamp(18px, 2vw, 30px);
+            padding: 10px 28px;
+            border-radius: 9999px;
+            white-space: nowrap;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .nav-links a:hover {
+            background-color: rgba(13, 148, 136, 0.1);
+            color: var(--teal-dark);
+        }
+
+        .nav-links a.active {
+            background-color: var(--teal);
+            color: #fff;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: #fff;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 9999px;
+            padding: 7px 16px;
+            gap: 8px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+        }
+
+        .search-box svg {
+            width: 15px;
+            height: 15px;
+            color: #6b7280;
+            flex-shrink: 0;
+        }
+
+        .search-box input {
+            border: none;
+            outline: none;
+            font-family: inherit;
+            font-size: 13.5px;
+            color: var(--navy);
+            width: 140px;
+            background: transparent;
+        }
+
+        .profile-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1.5px solid #d1d5db;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--navy);
+            cursor: pointer;
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .profile-btn:hover {
+            border-color: var(--teal);
+            color: var(--teal);
+        }
+
+        .menu-toggle {
+            display: none;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 1.5px solid #d1d5db;
+            background: #fff;
+            align-items: center;
+            justify-content: center;
+            color: var(--navy);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        
+.page-header{position:relative}.nav-bar{flex-wrap:wrap}.nav-links{flex-wrap:wrap}.home-return,.back{display:inline-flex;align-items:center;justify-content:center;background:var(--teal);color:white;text-decoration:none;border-radius:999px;font-weight:800;padding:12px 22px;font-size:18px}.hero{min-height:390px;display:flex;align-items:center;background:linear-gradient(90deg,#fdf8f2 0%,#fdf8f2e8 29%,#fdf8f200 64%),url('assets/feeding.png') center 42%/cover no-repeat;padding:60px max(6vw,24px)}.hero-copy{max-width:470px}.hero h1{font-family:Fredoka,sans-serif;font-size:clamp(42px,5vw,76px);line-height:1.08;margin:18px 0}.hero p{font-size:20px;max-width:350px}.age{display:inline-block;border:2px solid var(--teal);border-radius:30px;padding:7px 18px;color:var(--teal-dark);font-weight:800;background:#fff}.content{max-width:1360px;margin:auto;padding:0 36px 60px}.tips-section{padding:85px 0 90px}.content h2{font-family:Fredoka,sans-serif;font-size:clamp(28px,3vw,40px);margin-bottom:24px}.tips{background:#faf3eb;border-radius:26px;padding:36px 46px;display:grid;grid-template-columns:1fr 1fr;gap:20px 60px;list-style:none}.tips li,.meal li{position:relative;padding-left:22px}.tips li:before,.meal li:before{content:'';position:absolute;left:0;top:.5em;width:10px;height:10px;border-radius:50%;background:#ef414d}.tips li{font-size:18px;line-height:1.65}.tips strong{font-family:Fredoka,sans-serif;font-weight:600}.meal-heading{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:28px}.meal-heading h2{margin:0}.meal-heading p{max-width:390px;background:#e9f4e5;padding:12px 20px;border-radius:24px;font-weight:700}.meals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}.meal{padding:22px 20px 30px;border-radius:24px}.meal h3{font-family:Fredoka,sans-serif;font-size:24px;text-align:center}.meal svg{display:block;width:100%;height:auto;max-height:210px;margin:12px auto}.meal ul{list-style:none;display:grid;gap:10px}.meal li{font-size:16px;line-height:1.5}.sources{margin:48px 0 34px;font-size:15px;color:var(--text-muted)}.sources a{color:var(--teal-dark)}.related{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center}.related a:not(.back){display:flex;align-items:center;gap:8px;padding:12px 15px;background:#fff;border-radius:24px;box-shadow:var(--shadow-sm);text-decoration:none;color:var(--navy);font-weight:800}.related img{width:48px;height:48px;object-fit:contain}
+@media(max-width:1100px){.nav-links a{padding:10px 14px}.meals{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:900px){.page-header{padding:12px 18px}.menu-toggle{display:flex}.nav-links{display:none;position:absolute;top:100%;left:18px;right:18px;z-index:100;background:white;border-radius:20px;padding:14px;flex-direction:column;box-shadow:var(--shadow-md)}.nav-links.open{display:flex}.nav-links a{display:block}.search-box input{width:90px}.hero{min-height:330px}.tips{grid-template-columns:1fr}.content{padding:0 20px 40px}.tips-section{padding:60px 0}}@media(max-width:540px){.nav-bar{gap:10px}.nav-actions{gap:6px}.search-box{padding:7px}.search-box input{width:75px}.home-return{font-size:14px;padding:9px 14px}.hero{background:linear-gradient(90deg,#fdf8f2e8,#fdf8f255),url('assets/feeding.png') center/cover;min-height:320px;padding:25px}.hero p{font-size:16px}.tips{padding:24px}.tips li{font-size:16px}.meals{grid-template-columns:1fr}.meal svg{max-height:190px}}a:focus-visible,button:focus-visible{outline:3px solid var(--teal-dark);outline-offset:4px}
+</style></head><body><header class="page-header">
+        <nav class="nav-bar">
+            <a href="index.html" class="logo-link">
+                <img src="assets/logo.jpg" alt="Tiny Tips Logo" class="logo-img">
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="topics.html" class="active">Topics</a></li>
+                <li><a href="bath-scene.html">3D Stories</a></li>
+                <li><a href="#">About</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <div class="search-box">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" id="searchInput" placeholder="Search tips…" autocomplete="off">
+                </div>
+                <button class="profile-btn" title="Profile" aria-label="Profile">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </button>
+                <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        <a class="home-return" href="index.html">⌂ Back to Home</a></nav>
+    </header><main><section class="hero"><div class="hero-copy"><span class="age">Ages 1–3 Years</span><h1>Feeding &amp;<br>Nutrition</h1><p>Practical tips to make mealtimes easier, healthier, and more enjoyable for your little one.</p></div></section><div class="content"><section class="tips-section"><h2>Helpful Tips for Mealtimes</h2><ul class="tips"><li><strong>Offer a second spoon.</strong> At 12–18 months, let your toddler hold a child-safe spoon and practise self-feeding while you offer help. Wait for them to open their mouth willingly.</li><li><strong>Make meals inviting.</strong> Offer colourful soft foods, small portions and a choice between two suitable foods.</li><li><strong>Offer variety.</strong> Try different grains, proteins, fruits and vegetables, prepared to suit your child's chewing skills.</li><li><strong>Let them take part.</strong> Allow your toddler to touch, explore and feed themselves with safe finger foods.</li><li><strong>Stay relaxed and patient.</strong> Eat together without screens or pressure. Let your child decide how much to eat.</li><li><strong>Keep meals safe.</strong> Seat your child upright and supervise closely. Avoid whole nuts, whole grapes, hard raw vegetables and other choking hazards.</li></ul></section><section><div class="meal-heading"><h2>Food Ideas for Your Toddler</h2><p>Mix and match these foods to create balanced meals at home.</p></div><div class="meals"><article class="meal" style="background:#fff3d9"><h3>☀ Breakfast Ideas</h3><svg viewBox="0 0 200 150" role="img" aria-label="breakfast food illustration"><defs><linearGradient id="cream" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d8c5a7"/></linearGradient><linearGradient id="blue" x2="0" y2="1"><stop stop-color="#8bd9e1"/><stop offset="1" stop-color="#278b9f"/></linearGradient></defs><ellipse cx="88" cy="110" rx="65" ry="12" fill="#655847" opacity=".13"/><path d="M23 82 Q32 131 88 130 Q144 131 153 82" fill="url(#cream)"/><ellipse cx="88" cy="82" rx="65" ry="23" fill="#fff7db"/><ellipse cx="59" cy="71" rx="12" ry="8" fill="#edc47f" stroke="#fff" stroke-opacity=".2"/><ellipse cx="75" cy="71" rx="12" ry="8" fill="#edc47f" stroke="#fff" stroke-opacity=".2"/><ellipse cx="91" cy="71" rx="12" ry="8" fill="#edc47f" stroke="#fff" stroke-opacity=".2"/><ellipse cx="107" cy="71" rx="12" ry="8" fill="#edc47f" stroke="#fff" stroke-opacity=".2"/><ellipse cx="59" cy="81" rx="12" ry="8" fill="#edc47f" stroke="#fff" stroke-opacity=".2"/><ellipse cx="75" cy="81" rx="12" ry="8" fill="#edc47f" stroke="#fff" stroke-opacity=".2"/><ellipse cx="91" cy="81" rx="12" ry="8" fill="#edc47f" stroke="#fff" stroke-opacity=".2"/><ellipse cx="107" cy="81" rx="12" ry="8" fill="#edc47f" stroke="#fff" stroke-opacity=".2"/><ellipse cx="59" cy="91" rx="12" ry="8" fill="#edc47f" stroke="#fff" stroke-opacity=".2"/><ellipse cx="75" cy="91" rx="12" ry="8" fill="#edc47f" stroke="#fff" stroke-opacity=".2"/><ellipse cx="91" cy="91" rx="12" ry="8" fill="#edc47f" stroke="#fff" stroke-opacity=".2"/><ellipse cx="107" cy="91" rx="12" ry="8" fill="#edc47f" stroke="#fff" stroke-opacity=".2"/><ellipse cx="55" cy="59" rx="12" ry="8" fill="#ffe174" stroke="#fff" stroke-opacity=".2"/><ellipse cx="71" cy="59" rx="12" ry="8" fill="#ffe174" stroke="#fff" stroke-opacity=".2"/><ellipse cx="87" cy="59" rx="12" ry="8" fill="#ffe174" stroke="#fff" stroke-opacity=".2"/><ellipse cx="103" cy="59" rx="12" ry="8" fill="#ffe174" stroke="#fff" stroke-opacity=".2"/><ellipse cx="55" cy="69" rx="12" ry="8" fill="#ffe174" stroke="#fff" stroke-opacity=".2"/><ellipse cx="100" cy="61" rx="12" ry="8" fill="#414c87" stroke="#fff" stroke-opacity=".2"/><ellipse cx="116" cy="61" rx="12" ry="8" fill="#414c87" stroke="#fff" stroke-opacity=".2"/><ellipse cx="132" cy="61" rx="12" ry="8" fill="#414c87" stroke="#fff" stroke-opacity=".2"/><ellipse cx="148" cy="61" rx="12" ry="8" fill="#414c87" stroke="#fff" stroke-opacity=".2"/></svg><ul><li>Oatmeal cooked with milk</li><li>Scrambled or mashed boiled egg</li><li>Soft whole grain toast</li><li>Plain yogurt + fruit purée</li><li>Mashed ripe banana</li><li>Grated apple + yogurt</li><li>Mashed avocado</li></ul></article><article class="meal" style="background:#e6f4e2"><h3>♨ Lunch Ideas</h3><svg viewBox="0 0 200 150" role="img" aria-label="lunch food illustration"><defs><linearGradient id="cream" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d8c5a7"/></linearGradient><linearGradient id="blue" x2="0" y2="1"><stop stop-color="#8bd9e1"/><stop offset="1" stop-color="#278b9f"/></linearGradient></defs><ellipse cx="100" cy="110" rx="65" ry="12" fill="#655847" opacity=".13"/><path d="M35 82 Q44 131 100 130 Q156 131 165 82" fill="url(#blue)"/><ellipse cx="100" cy="82" rx="65" ry="23" fill="#fff7db"/><ellipse cx="54" cy="70" rx="12" ry="8" fill="#f5e7bf" stroke="#fff" stroke-opacity=".2"/><ellipse cx="70" cy="70" rx="12" ry="8" fill="#f5e7bf" stroke="#fff" stroke-opacity=".2"/><ellipse cx="86" cy="70" rx="12" ry="8" fill="#f5e7bf" stroke="#fff" stroke-opacity=".2"/><ellipse cx="102" cy="70" rx="12" ry="8" fill="#f5e7bf" stroke="#fff" stroke-opacity=".2"/><ellipse cx="54" cy="80" rx="12" ry="8" fill="#f5e7bf" stroke="#fff" stroke-opacity=".2"/><ellipse cx="70" cy="80" rx="12" ry="8" fill="#f5e7bf" stroke="#fff" stroke-opacity=".2"/><ellipse cx="86" cy="80" rx="12" ry="8" fill="#f5e7bf" stroke="#fff" stroke-opacity=".2"/><ellipse cx="102" cy="80" rx="12" ry="8" fill="#f5e7bf" stroke="#fff" stroke-opacity=".2"/><ellipse cx="85" cy="62" rx="12" ry="8" fill="#e89b56" stroke="#fff" stroke-opacity=".2"/><ellipse cx="101" cy="62" rx="12" ry="8" fill="#e89b56" stroke="#fff" stroke-opacity=".2"/><ellipse cx="117" cy="62" rx="12" ry="8" fill="#e89b56" stroke="#fff" stroke-opacity=".2"/><ellipse cx="133" cy="62" rx="12" ry="8" fill="#e89b56" stroke="#fff" stroke-opacity=".2"/><ellipse cx="85" cy="72" rx="12" ry="8" fill="#e89b56" stroke="#fff" stroke-opacity=".2"/><ellipse cx="101" cy="72" rx="12" ry="8" fill="#e89b56" stroke="#fff" stroke-opacity=".2"/><ellipse cx="117" cy="72" rx="12" ry="8" fill="#e89b56" stroke="#fff" stroke-opacity=".2"/><ellipse cx="133" cy="72" rx="12" ry="8" fill="#e89b56" stroke="#fff" stroke-opacity=".2"/><ellipse cx="112" cy="77" rx="12" ry="8" fill="#5a9e39" stroke="#fff" stroke-opacity=".2"/><ellipse cx="128" cy="77" rx="12" ry="8" fill="#5a9e39" stroke="#fff" stroke-opacity=".2"/><ellipse cx="144" cy="77" rx="12" ry="8" fill="#5a9e39" stroke="#fff" stroke-opacity=".2"/><ellipse cx="160" cy="77" rx="12" ry="8" fill="#5a9e39" stroke="#fff" stroke-opacity=".2"/><ellipse cx="112" cy="87" rx="12" ry="8" fill="#5a9e39" stroke="#fff" stroke-opacity=".2"/><ellipse cx="128" cy="87" rx="12" ry="8" fill="#5a9e39" stroke="#fff" stroke-opacity=".2"/><ellipse cx="144" cy="87" rx="12" ry="8" fill="#5a9e39" stroke="#fff" stroke-opacity=".2"/><ellipse cx="160" cy="87" rx="12" ry="8" fill="#5a9e39" stroke="#fff" stroke-opacity=".2"/><ellipse cx="59" cy="83" rx="12" ry="8" fill="#f1993e" stroke="#fff" stroke-opacity=".2"/><ellipse cx="75" cy="83" rx="12" ry="8" fill="#f1993e" stroke="#fff" stroke-opacity=".2"/><ellipse cx="91" cy="83" rx="12" ry="8" fill="#f1993e" stroke="#fff" stroke-opacity=".2"/><ellipse cx="107" cy="83" rx="12" ry="8" fill="#f1993e" stroke="#fff" stroke-opacity=".2"/></svg><ul><li>Soft rice or quinoa</li><li>Finely shredded chicken or turkey</li><li>Mashed lentils or beans</li><li>Soft cooked broccoli or carrots</li><li>Soft pasta</li><li>Mashed sweet potato</li><li>Soft tofu</li></ul></article><article class="meal" style="background:#fce6dc"><h3>☾ Dinner Ideas</h3><svg viewBox="0 0 200 150" role="img" aria-label="dinner food illustration"><defs><linearGradient id="cream" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d8c5a7"/></linearGradient><linearGradient id="blue" x2="0" y2="1"><stop stop-color="#8bd9e1"/><stop offset="1" stop-color="#278b9f"/></linearGradient></defs><ellipse cx="100" cy="106" rx="91" ry="41" fill="#ddd2bf"/><ellipse cx="100" cy="99" rx="89" ry="39" fill="#fff8e9"/><rect x="26" y="75" width="77" height="44" rx="15" fill="#f39a53" transform="rotate(-14 65 97)"/><ellipse cx="118" cy="76" rx="12" ry="8" fill="#7cb54d" stroke="#fff" stroke-opacity=".2"/><ellipse cx="134" cy="76" rx="12" ry="8" fill="#7cb54d" stroke="#fff" stroke-opacity=".2"/><ellipse cx="150" cy="76" rx="12" ry="8" fill="#7cb54d" stroke="#fff" stroke-opacity=".2"/><ellipse cx="166" cy="76" rx="12" ry="8" fill="#7cb54d" stroke="#fff" stroke-opacity=".2"/><ellipse cx="118" cy="86" rx="12" ry="8" fill="#7cb54d" stroke="#fff" stroke-opacity=".2"/><ellipse cx="134" cy="86" rx="12" ry="8" fill="#7cb54d" stroke="#fff" stroke-opacity=".2"/><ellipse cx="133" cy="111" rx="28" ry="17" fill="#f9d77c"/></svg><ul><li>Flaked boneless salmon or cod</li><li>Soft minced beef or turkey</li><li>Mashed potato or squash</li><li>Soft cooked zucchini or peas, mashed</li><li>Omelette with soft vegetables</li><li>Soft couscous</li><li>Mashed chickpeas</li></ul></article><article class="meal" style="background:#f0e7fb"><h3>● Healthy Snack Ideas</h3><svg viewBox="0 0 200 150" role="img" aria-label="snack food illustration"><defs><linearGradient id="cream" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d8c5a7"/></linearGradient><linearGradient id="blue" x2="0" y2="1"><stop stop-color="#8bd9e1"/><stop offset="1" stop-color="#278b9f"/></linearGradient></defs><ellipse cx="105" cy="106" rx="65" ry="12" fill="#655847" opacity=".13"/><path d="M40 78 Q49 127 105 126 Q161 127 170 78" fill="url(#cream)"/><ellipse cx="105" cy="78" rx="65" ry="23" fill="#fff7db"/><ellipse cx="105" cy="76" rx="50" ry="18" fill="#fff"/><path d="M73 77 Q135 45 137 78 Q100 95 86 73" fill="none" stroke="#e88a98" stroke-width="8"/><ellipse cx="27" cy="105" rx="12" ry="8" fill="#ffe073" stroke="#fff" stroke-opacity=".2"/><ellipse cx="43" cy="105" rx="12" ry="8" fill="#ffe073" stroke="#fff" stroke-opacity=".2"/><ellipse cx="59" cy="105" rx="12" ry="8" fill="#ffe073" stroke="#fff" stroke-opacity=".2"/><ellipse cx="75" cy="105" rx="12" ry="8" fill="#ffe073" stroke="#fff" stroke-opacity=".2"/><ellipse cx="150" cy="117" rx="12" ry="8" fill="#455587" stroke="#fff" stroke-opacity=".2"/><ellipse cx="166" cy="117" rx="12" ry="8" fill="#455587" stroke="#fff" stroke-opacity=".2"/><ellipse cx="182" cy="117" rx="12" ry="8" fill="#455587" stroke="#fff" stroke-opacity=".2"/><ellipse cx="198" cy="117" rx="12" ry="8" fill="#455587" stroke="#fff" stroke-opacity=".2"/></svg><ul><li>Mashed banana or soft ripe pear</li><li>Unsweetened applesauce</li><li>Plain yogurt + fruit purée</li><li>Grated cheese</li><li>Age-appropriate soft whole grain crackers</li><li>Soft cooked vegetable pieces</li><li>Crushed or mashed berries</li></ul></article></div></section><aside class="sources"><p>Always adapt food texture and size to your child's abilities. This is general educational information, not individual medical advice.</p><p>Learn more: <a href="https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/infant-feeding/nutrition-healthy-term-infants-recommendations-birth-six-months/6-24-months.html">Health Canada: 6–24 months</a> · <a href="https://www.canada.ca/en/health-canada/services/food-guide/explore/dietary-guidelines/applying/advice-nutrition-different-life-stages/considerations-children-adolescents.html">Nutrition from age 2</a> · <a href="https://caringforkids.cps.ca/">Canadian Paediatric Society</a></p></aside><nav class="related" aria-label="More topics"><a class="back" href="topics.html">← Back to Topics</a><a href="topics.html"><img src="assets/topic-sleep.png" alt="">Sleep Routines</a><a href="topics.html"><img src="assets/topic-health.png" alt="">Health &amp; Wellness</a><a href="topics.html"><img src="assets/topic-play.png" alt="">Play &amp; Development</a><a href="topics.html"><img src="assets/topic-daily.png" alt="">Daily Routines</a><a href="topics.html"><img src="assets/behaving.png" alt="">Behavior &amp; Emotions</a><a href="topics.html"><img src="assets/growth-milestones.png" alt="">Growth &amp; Milestones</a></nav></div></main><script>const m=document.getElementById('menuToggle'),n=document.getElementById('navLinks');m.addEventListener('click',()=>m.setAttribute('aria-expanded',String(n.classList.toggle('open'))));document.getElementById('searchInput').addEventListener('keydown',e=>{if(e.key==='Enter')location.href='topics.html?search='+encodeURIComponent(e.target.value)});</script></body></html>

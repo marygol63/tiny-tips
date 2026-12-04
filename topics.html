@@ -671,7 +671,7 @@
                     </div>
                 </a>
 
-                <a href="#" class="popular-card tint-yellow" data-category="feeding" data-search="feeding nutrition meal food" data-coming-soon="true">
+                <a href="feeding.html" class="popular-card tint-yellow" data-category="feeding" data-search="feeding nutrition meal food">
                     <div class="popular-media">
                         <img src="assets/feeding.png" alt="Feeding &amp; Nutrition">
                     </div>
@@ -815,6 +815,7 @@
         categoryCards.forEach((card) => {
             card.addEventListener('click', () => {
                 const filter = card.dataset.filter;
+                if (filter === 'feeding') { window.location.href = 'feeding.html'; return; }
                 if (filter !== 'bath') {
                     const label = card.querySelector('.category-title')?.innerText.replace(/\s+/g, ' ').trim() || 'This topic';
                     showComingSoon(label);
